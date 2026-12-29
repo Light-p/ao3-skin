@@ -2,10 +2,12 @@
 
 **Credits**
 
-Header Logo: Blumoon
-Inspired by: https://www.tumblr.com/uh-thatsquestionable/812975371139121153/i-made-my-ao3-pretty-based-on-this-post-but-i
-Wallpaper from: Pinterest (sorry i lost the link)
+-Header Logo: Blumoon
+
+-Wallpaper from: Pinterest (sorry i lost the link)
+
+-Inspired by: https://www.tumblr.com/uh-thatsquestionable/812975371139121153/i-made-my-ao3-pretty-based-on-this-post-but-i
 
 --------------------------------------------------
 
-I used ai for ao3 logo & muv sticker
+!!! I used ai for ao3 logo & muv sticker
