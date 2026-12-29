@@ -1,15 +1,22 @@
-/* GREEN-PINK AO3 SITE SKIN
-   Renkler:
-   yazı #3f5a2a | pembe #ff8fc4 | açık pembe #ffe0ef
-   yeşil #b9e39a | açık yeşil #eaf6df | zemin #fffafc */
+/* ========== 1. ARKA PLAN ========== */
 
-/* ---------- ARKA PLAN ---------- */
-body { background: transparent; }
-#outer { background: transparent; position: relative; z-index: 1; }
+body {
+  background: transparent;
+}
+
+#outer {
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
 body::before {
   content: "";
   position: fixed;
-  top: 0; right: 0; bottom: 0; left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background-color: #fdf3f8;
   background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/Wallpaper.png");
   background-position: center;
@@ -17,89 +24,262 @@ body::before {
   z-index: -1;
 }
 
-/* ---------- ÜST KISIM (AO3 default düzeni) ---------- */
+/* ========== 2. SCROLLBAR ========== */
+
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ff8fd4;
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4e1c1;
+  border: 3px solid #ffffff;
+  border-radius: 20px;
+  min-height: 60px;
+  min-width: 60px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c3dba4;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ========== 3. GENEL YAZI VE LİNK ========== */
+
+#main a,
+.heading,
+label,
+dt,
+.required,
+.footnote {
+  color: #3f5a2a;
+}
+
+#main a:visited {
+  color: #b0447a;
+}
+
+#main a:hover {
+  color: #ff5fa8;
+}
+
+/* ========== 4. HEADER (ÜST RESİM VE LOGO) ========== */
+
+#header {
+  position: relative;
+  padding-bottom: 0;
+  background-color: #ffffff;
+  background-image: url("https://pbs.twimg.com/media/HZv-dLDaMAAHY54.jpg");
+  background-repeat: no-repeat;
+  background-position: center 32%;
+  background-size: cover;
+}
+
 #header .heading .logo,
 #header h1.heading span,
-#header h1.heading sup { display: none; }
+#header h1.heading sup {
+  display: none;
+}
+
+#header h1.heading {
+  display: block;
+  position: static;
+  width: 100%;
+  min-height: 300px;
+  margin: 0;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  text-align: left;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.2) 85%, rgba(255, 255, 255, 0.55) 100%);
+}
 
 #header h1.heading a {
   display: inline-block;
-  width: 260px;
-  height: 72px;
+  position: absolute;
+  left: 6px;
+  bottom: 0;
+  z-index: 10;
+  width: 200px;
+  max-width: 100%;
+  height: 55px;
   font-size: 0;
+  vertical-align: top;
+  border-radius: 10px;
+  background-color: transparent !important;
   background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/ao3_logo.png");
   background-repeat: no-repeat;
   background-position: left center;
   background-size: contain;
 }
 
-#header ul.primary {
-  background: #ffd3e8;
-  background-image: linear-gradient(to right, #d5efc3, #ffd3e8);
-  box-shadow: 0 2px 4px rgba(255, 143, 196, 0.35);
+/* ========== 5. SAĞ ÜST (Hi, Post, Log Out) ========== */
+
+#header #greeting {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: rgba(255, 250, 252, 0.8);
+  border-radius: 10px;
+  padding: 2px 8px;
 }
-#header .primary a { color: #3f5a2a; }
+
+#header #greeting a,
+#header #greeting a:visited {
+  color: #3f5a2a !important;
+}
+
+#header #greeting a:hover,
+#header #greeting a:focus,
+#header #greeting .dropdown:hover > a,
+#header #greeting .open > a {
+  background: #ffd3e8 !important;
+  border-color: #ff8fc4 !important;
+  color: #a8266b !important;
+}
+
+#header #greeting .menu a,
+#header #greeting .menu a:visited {
+  background: #fffafc !important;
+  color: #3f5a2a !important;
+}
+
+#header #greeting .menu li a:hover,
+#header #greeting .menu li a:focus {
+  background: #ffd3e8 !important;
+  color: #a8266b !important;
+}
+
+/* ========== 6. ÜST MENÜ ========== */
+
+#header ul.primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  clear: both;
+  min-height: 60px;
+  margin: 0;
+  padding-left: 0 !important;
+  background-color: rgba(255, 255, 255, 0.55);
+  background-image: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+#header ul.primary > li {
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#header ul.primary > li:first-child {
+  margin-left: 212px !important;
+}
+
+#header ul.primary > li.dropdown {
+  position: relative;
+  margin-right: 14px !important;
+}
+
+#header ul.primary > li.search {
+  margin-left: auto !important;
+  margin-right: 8px !important;
+}
+
+#header .primary a {
+  color: #3f5a2a;
+}
+
 #header .primary .dropdown:hover a,
 #header .primary .open a,
-#header .primary a:hover { background: #fffafc; color: #d94f91; }
-#header .menu { background: #fffafc; box-shadow: 0 3px 8px rgba(255, 143, 196, 0.35); }
-#header .menu li a { color: #3f5a2a; }
+#header .primary a:hover {
+  background: #fffafc;
+  color: #d94f91;
+}
+
+#header ul.primary > li.dropdown > a {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px !important;
+  background-color: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid #ffc4e1 !important;
+  border-radius: 20px !important;
+  color: #3f5a2a !important;
+}
+
+#header ul.primary > li.dropdown > a:hover,
+#header ul.primary > li.dropdown.open > a {
+  background-color: rgba(255, 255, 255, 0.55) !important;
+  border-color: #e0559b !important;
+  color: #d94f91 !important;
+}
+
+#header ul.primary > li.dropdown > a:before,
+#header ul.primary > li:first-child > a:before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 21px;
+  margin-right: 5px;
+  vertical-align: middle;
+  background: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_1.png") no-repeat center;
+  background-size: 280% auto;
+}
+
+#header .menu {
+  background: #fffafc;
+  box-shadow: 0 3px 8px rgba(255, 143, 196, 0.35);
+}
+
+#header ul.primary > li.dropdown > ul.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: auto;
+  margin: 0;
+  text-align: left;
+  z-index: 55;
+}
+
+#header .menu li a {
+  color: #3f5a2a;
+}
+
 #header .menu li a:hover,
-#header .menu li a:focus { background: #ffe0ef; }
-#greeting a { color: #3f5a2a; }
-
-/* ---------- YAZI VE LİNKLER ---------- */
-#main a, .heading, label, dt, .required, .footnote { color: #3f5a2a; }
-#main a:visited { color: #b0447a; }
-#main a:hover { color: #ff5fa8; }
-
-/* ---------- SCROLLBAR (senin scroll görselin) ---------- */
-::-webkit-scrollbar { width: 16px; height: 16px; }
-::-webkit-scrollbar-track {
-  background: #ff8fd4;
-  background-image: linear-gradient(to bottom, #ff6fcb, #ff9bd9, #f1c9da);
-  border: 2px solid #ffffff;
-  border-radius: 20px;
+#header .menu li a:focus {
+  background: #ffe0ef;
 }
-::-webkit-scrollbar-thumb {
-  background: #d4e1c1;
-  border: 3px solid #ffffff;
-  border-radius: 20px;
-  min-height: 60px;
-}
-::-webkit-scrollbar-thumb:hover { background: #c3dba4; }
 
-/* ---------- KARTLAR (eser, seri, bookmark, yorum) ---------- */
-li.work.blurb, li.series.blurb, li.bookmark.blurb, li.mystery.blurb,
-li.collection.blurb, .news.index li.post, li.comment {
-  background: #fffafc;
-  border: 2px solid #b9e39a;
-  border-radius: 14px;
-  box-shadow: 0 4px 10px rgba(255, 143, 196, 0.25);
-  padding: 15px;
-  margin-bottom: 20px;
-}
-.comment h4.byline { background: #eaf6df; border-radius: 8px; }
-.comment div.icon { border-radius: 8px; }
-.bookmark .user { background: #ffe0ef; border-radius: 8px; padding: 5px; }
+/* ========== 7. KUTULAR VE PANELLER ========== */
 
-/* ---------- ESER SAYFASI ---------- */
-#workskin {
-  background: #fffafc;
-  border: 3px solid #ffb6da;
-  border-radius: 18px;
-  box-shadow: 0 0 0 4px #d5efc3;
-  max-width: 1000px;
-  margin: 2em auto;
-  padding: 1em;
-}
-#workskin > .userstuff { max-width: 900px; margin: auto; }
-#workskin h2.title, #workskin h3.byline { text-align: center; }
-
-/* ---------- KUTULAR ---------- */
-dl.meta, form dl, fieldset, .listbox, fieldset.listbox,
-#dashboard, .bio.module, table, th, td, .notice, .caution,
-.comment_notice, .kudos_notice, .flash, ul.notes,
+dl.meta,
+form dl,
+fieldset,
+.listbox,
+fieldset.listbox,
+#dashboard,
+.bio.module,
+table,
+th,
+td,
+.notice,
+.caution,
+.comment_notice,
+.kudos_notice,
+.flash,
+ul.notes,
 .splash .favorite li a {
   background: #fffafc;
   border-color: #ffd3e8;
@@ -107,92 +287,141 @@ dl.meta, form dl, fieldset, .listbox, fieldset.listbox,
   box-shadow: 0 0 8px rgba(255, 143, 196, 0.2);
   color: #3f5a2a;
 }
-.listbox > .heading, .listbox .index { background: transparent; }
-.listbox > .heading { color: #3f5a2a; font-variant: small-caps; }
-#dashboard a:hover { background: #ffe0ef; }
-#dashboard .current { background: #b9e39a; color: #2e4420; border-radius: 8px; }
 
-/* ---------- BUTON VE FORMLAR ---------- */
-.actions a, .actions a:link, .actions button, .actions input,
-.actions label, .action, input[type="submit"], button {
-  background: #eaf6df;
-  border: 1px solid #b9e39a;
+.listbox > .heading,
+.listbox .index {
+  background: transparent;
+}
+
+.listbox > .heading {
+  color: #3f5a2a;
+  font-variant: small-caps;
+}
+
+/* ========== 8. DASHBOARD ========== */
+
+#dashboard,
+#dashboard.own,
+#dashboard ul,
+#dashboard.own ul {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+#dashboard a,
+#dashboard span.current {
+  display: block;
+  margin: 5px 4px !important;
+  padding: 7px 10px !important;
+  background: #fffafc !important;
+  border: 2px solid #ffc4e1 !important;
+  border-radius: 14px !important;
+  color: #3f5a2a !important;
+  text-align: center;
+}
+
+#dashboard a:hover,
+#dashboard a:focus {
+  background: #ffd3e8 !important;
+  border-color: #e0559b !important;
+  color: #a8266b !important;
+}
+
+#dashboard span.current {
+  background: #c6e8a8 !important;
+  border-color: #6fa844 !important;
+  color: #2f5715 !important;
+}
+
+#dashboard:after {
+  content: "";
+  display: block;
+  clear: both;
+  height: 90px;
+  background: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_sticker.png") no-repeat center;
+  background-size: contain;
+}
+
+/* ========== 9. FIC KARTLARI VE YORUMLAR ========== */
+
+li.work.blurb,
+li.series.blurb,
+li.bookmark.blurb,
+li.mystery.blurb,
+li.collection.blurb,
+.news.index li.post,
+li.comment {
+  background: #fffafc;
+  border: 2px solid #b9e39a;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(255, 143, 196, 0.25);
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+ol.index:not(.listbox) > li.blurb {
+  border: 25px solid transparent;
+  border-width: 25px 25px 35px 25px !important;
+  border-image: url("https://64.media.tumblr.com/6b494c3fb66a136fc35618c239b3358d/d38a7bd6d2c7016a-d6/s1280x1920/94ed0c9e597bab847171769d5e478af0f8ef6010.png") 15% fill round;
+  background-color: #fdfaec;
   border-radius: 8px;
   box-shadow: none;
-  color: #3f5a2a;
+  padding: 0;
+  padding-bottom: 10px !important;
+  height: auto !important;
+  overflow: visible !important;
 }
-.actions a:hover, .actions button:hover, .actions input:hover,
-.actions label:hover, .action:hover, button:hover {
-  background: #ffd3e8;
-  border-color: #ff8fc4;
-  color: #3f5a2a;
+
+#main li.comment,
+#main .thread li.comment.even,
+#main .thread li.comment.odd {
+  background-color: #fffafc !important;
 }
-input[type="text"], input[type="password"], input[type="search"],
-textarea, select {
-  background: #ffffff;
-  border: 1px solid #ffb6da;
+
+.comment h4.byline {
+  background: #eaf6df;
   border-radius: 8px;
-  color: #3f5a2a;
 }
-input:focus, textarea:focus, select:focus { background: #fffafc; border-color: #8cc665; }
 
-.pagination a, .pagination a:link, .pagination a:visited {
-  background: #fffafc; border: 1px solid #b9e39a; border-radius: 6px;
+#main li.comment h4.byline,
+#main .thread .even h4.byline {
+  background-color: #eaf6df !important;
 }
-.pagination .current { background: #ffb6da; color: #2e4420; border-radius: 6px; }
 
-/* ---------- ETİKETLER ---------- */
-a.tag, a.tag:link, a.tag:visited, li.added.tag {
-  display: inline-block;
-  border: none;
+.comment div.icon {
   border-radius: 8px;
-  padding: 2px 10px;
-  margin: 1px 2px;
-  line-height: 1.4;
-}
-li.warnings a.tag, dd.warning a.tag, dd.rating a.tag { background: #ffb6da; }
-li.relationships a.tag, dd.relationship a.tag { background: #ffd3e8; }
-li.characters a.tag, dd.character a.tag { background: #d5efc3; }
-li.freeforms a.tag, dd.freeform a.tag, dd.category a.tag { background: #eaf6df; }
-h2 a.tag, h5.fandoms a.tag { background: transparent; }
-.commas li:after { content: ""; }
-
-li.blurb ul.tags li.warnings:before,
-li.blurb ul.tags li.relationships:first-of-type:before {
-  font-variant: small-caps;
-  font-weight: bold;
 }
 
-/* ---------- MILKLOVE LOGOSU (emoji yerine) ---------- */
-ul.tags li.warnings:first-child:before,
-li.warnings + li.relationships:before,
-li.relationships + li.characters:before,
-li.characters + li.freeforms:before,
-li.warnings + li.characters:before,
-li.warnings + li.freeforms:before,
-li.relationships + li.freeforms:before,
-.splash .favorite li a:before {
-  display: inline-block;
-  padding-left: 20px;
-  margin-right: 4px;
-  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/milklove_logo.png");
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 16px 14px;
-  font-weight: bold;
-  font-variant: small-caps;
-  color: #3f5a2a;
+.bookmark .user {
+  background: #ffe0ef;
+  border-radius: 8px;
+  padding: 5px;
 }
-ul.tags li.warnings:first-child:before { content: "Archive Warnings: "; }
-li.warnings + li.relationships:before { content: "Relationships: "; }
-li.relationships + li.characters:before,
-li.warnings + li.characters:before { content: "Characters: "; }
-li.characters + li.freeforms:before,
-li.warnings + li.freeforms:before,
-li.relationships + li.freeforms:before { content: "Additional Tags: "; }
-.splash .favorite li a:before { content: ""; }
 
-/* bölüm ayırıcı çizgi */
+/* ========== 10. FIC OKUMA SAYFASI ========== */
+
+#workskin {
+  background: #fdfaec;
+  border: 25px solid transparent;
+  border-image: url("https://64.media.tumblr.com/8ac3074f2da62f4400ccb90b0578a106/f216e3ec9416b1a9-7b/s2048x3072/451a9313a082c3a5fa501943e54c5ba2f072a10b.png") 15% round;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(237, 218, 188, 0.2);
+  max-width: 1000px;
+  margin: 2em auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#workskin > .userstuff {
+  max-width: 900px;
+  margin: auto;
+}
+
+#workskin h2.title,
+#workskin h3.byline {
+  text-align: center;
+}
+
 .userstuff hr {
   border: none;
   height: 24px;
@@ -205,23 +434,395 @@ li.relationships + li.freeforms:before { content: "Additional Tags: "; }
   margin: 1.5em auto;
 }
 
-/* ---------- KUDOS ---------- */
-p.kudos {
-  background-color: #fffafc;
-  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_kudos.png");
+/* ========== 11. BUTONLAR, FORMLAR, SAYFA NUMARALARI ========== */
+
+.actions a,
+.actions a:link,
+.actions button,
+.actions input,
+.actions label,
+.action,
+input[type="submit"],
+button {
+  background: #eaf6df;
+  border: 1px solid #b9e39a;
+  border-radius: 8px;
+  box-shadow: none;
+  color: #3f5a2a;
+}
+
+.actions a:hover,
+.actions button:hover,
+.actions input:hover,
+.actions label:hover,
+.action:hover,
+button:hover {
+  background: #ffd3e8;
+  border-color: #ff8fc4;
+  color: #3f5a2a;
+}
+
+#new_kudo input,
+#feedback .actions a,
+#feedback .actions input,
+#new_comment input[type="submit"],
+.comment .actions a {
+  background: #ffd1d7;
+  border: none;
+  border-radius: 8px;
+  color: #57310D;
+}
+
+#new_kudo input:hover,
+#feedback .actions a:hover,
+#feedback .actions input:hover,
+#new_comment input[type="submit"]:hover,
+.comment .actions a:hover {
+  background: #ffbac3;
+  color: #57310D;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="search"],
+textarea,
+select {
+  background: #ffffff;
+  border: 1px solid #ffb6da;
+  border-radius: 8px;
+  color: #3f5a2a;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  background: #fffafc;
+  border-color: #8cc665;
+}
+
+.pagination a,
+.pagination a:link,
+.pagination a:visited {
+  background: #fffafc;
+  border: 1px solid #b9e39a;
+  border-radius: 6px;
+}
+
+.pagination .current {
+  background: #ffb6da;
+  color: #2e4420;
+  border-radius: 6px;
+}
+
+/* ========== 12. TAGLAR ========== */
+
+a.tag,
+a.tag:link,
+a.tag:visited,
+li.added.tag {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 2px 10px;
+  margin: 1px 2px;
+  line-height: 1.4;
+}
+
+h2 a.tag {
+  background: transparent;
+}
+
+#main a.tag {
+  transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
+}
+
+#main li.warnings a.tag,
+#main dd.warning a.tag,
+#main dd.rating a.tag {
+  background-color: #e0559b;
+  border: 1px solid #a8266b;
+  color: #ffffff;
+}
+
+#main li.relationships a.tag,
+#main dd.relationship a.tag {
+  background-color: #ffc4e1;
+  border: 1px solid #e0559b;
+  color: #8f1c59;
+}
+
+#main li.characters a.tag,
+#main dd.character a.tag,
+#main dd.category a.tag {
+  background-color: #c6e8a8;
+  border: 1px solid #6fa844;
+  color: #2f5715;
+}
+
+#main li.freeforms a.tag,
+#main dd.freeform a.tag {
+  background-color: #fff1e0;
+  border: 1px dashed #f08a2c;
+  color: #a84b00;
+}
+
+#main li.warnings a.tag:hover,
+#main li.relationships a.tag:hover,
+#main dd.warning a.tag:hover,
+#main dd.relationship a.tag:hover,
+#main dd.rating a.tag:hover {
+  background-color: #ff6fb5;
+  color: #ffffff;
+  box-shadow: 0 0 10px #ff9bcf;
+  transform: translateY(-2px);
+}
+
+#main li.characters a.tag:hover,
+#main dd.character a.tag:hover,
+#main dd.category a.tag:hover {
+  background-color: #7fb954;
+  color: #ffffff;
+  box-shadow: 0 0 10px #b9e39a;
+  transform: translateY(-2px);
+}
+
+#main li.freeforms a.tag:hover,
+#main dd.freeform a.tag:hover {
+  background-color: #ff9a3d;
+  color: #ffffff;
+  box-shadow: 0 0 10px #ffc58a;
+  transform: translateY(-2px);
+}
+
+#main a.tag:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Fandom tagları */
+#main h5.fandoms a.tag,
+#main dd.fandom a.tag {
+  background-color: #ffd3e8 !important;
+  background-image: linear-gradient(90deg, #cdeeb6, #ffc4e1, #ffd2a1, #cdeeb6) !important;
+  background-size: 300% 100%;
+  background-position: 0 0;
+  color: #5a3a2a !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 10px;
+  padding: 2px 12px !important;
+  font-weight: bold;
+  transition: background-position 0.6s ease, box-shadow 0.35s ease, transform 0.2s ease;
+}
+
+#main h5.fandoms a.tag:hover,
+#main dd.fandom a.tag:hover {
+  background-position: 66% 0;
+  box-shadow: 0 0 10px #ffb063;
+  transform: translateY(-2px);
+}
+
+/* All Fandoms listeleri */
+#main .listbox a.tag:hover,
+#main .listbox a.tag:focus,
+#main .listbox .heading a:hover,
+#main .listbox .heading a.tag:visited:hover {
+  background: #ffd3e8 !important;
+  color: #a8266b !important;
+}
+
+/* ========== 13. TAG BAŞLIKLARI (Relationships: vb.) ========== */
+
+.commas li:after {
+  content: "";
+}
+
+li.blurb ul.tags li.warnings:before,
+li.blurb ul.tags li.relationships:first-of-type:before {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+ul.tags li.warnings:first-child:before,
+li.warnings + li.relationships:before,
+li.relationships + li.characters:before,
+li.characters + li.freeforms:before,
+li.warnings + li.characters:before,
+li.warnings + li.freeforms:before,
+li.relationships + li.freeforms:before {
+  display: inline-block;
+  padding-left: 20px;
+  margin-right: 4px;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/milklove_logo.png");
   background-repeat: no-repeat;
-  background-position: center 10px;
-  background-size: 110px;
-  border: 2px solid #ffb6da;
+  background-position: left center;
+  background-size: 16px 14px;
+  font-weight: bold;
+  font-variant: small-caps;
+  color: #3f5a2a;
+}
+
+ul.tags li.warnings:first-child:before {
+  content: "Archive Warnings: ";
+}
+
+li.warnings + li.relationships:before {
+  content: "Relationships: ";
+}
+
+li.relationships + li.characters:before,
+li.warnings + li.characters:before {
+  content: "Characters: ";
+}
+
+li.characters + li.freeforms:before,
+li.warnings + li.freeforms:before,
+li.relationships + li.freeforms:before {
+  content: "Additional Tags: ";
+}
+
+li.blurb ul.tags {
+  overflow: hidden;
+  text-align: left;
+}
+
+li.blurb ul.tags li.warnings,
+li.blurb ul.tags li.relationships,
+li.blurb ul.tags li.characters,
+li.blurb ul.tags li.freeforms {
+  float: left;
+  margin: 0;
+}
+
+li.blurb ul.tags li.warnings + li.relationships,
+li.blurb ul.tags li.warnings + li.characters,
+li.blurb ul.tags li.warnings + li.freeforms,
+li.blurb ul.tags li.relationships + li.characters,
+li.blurb ul.tags li.relationships + li.freeforms,
+li.blurb ul.tags li.characters + li.freeforms {
+  clear: left;
+}
+
+/* ========== 14. ANA SAYFA ========== */
+
+#main .splash .favorite h3.heading,
+#main .splash .news h3.heading,
+#main .splash .news h3.heading a,
+#main .splash .news h3.heading span {
+  color: #ffffff;
+  text-shadow: 0 1px 3px #d96200, 0 0 8px #ff8c1a;
+  background: transparent;
+  box-shadow: none;
+}
+
+.splash .favorite li a:before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_sticker.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#main .splash .favorite li:nth-of-type(odd) a,
+#main .splash .favorite li:nth-of-type(even) a,
+#main .splash .favorite li a:visited {
+  background-color: #fffafc !important;
+  color: #3f5a2a !important;
+}
+
+#main .splash .favorite li:nth-of-type(odd) a:hover,
+#main .splash .favorite li:nth-of-type(even) a:hover,
+#main .splash .favorite li:nth-of-type(odd) a:focus,
+#main .splash .favorite li:nth-of-type(even) a:focus,
+#main .splash .favorite li:nth-of-type(odd) a:active,
+#main .splash .favorite li:nth-of-type(even) a:active {
+  background-color: #ffd3e8 !important;
+  color: #a8266b !important;
+}
+
+/* Follow us: sağda, News'in altında */
+#main .splash .social.module {
+  background-color: rgba(255, 255, 255, 0.65);
   border-radius: 16px;
+  padding: 12px 16px;
+}
+
+#main .splash > .social.module {
+  float: right !important;
+  clear: right !important;
+  margin-left: 1% !important;
+  margin-right: 1% !important;
+  box-sizing: border-box;
+}
+
+#main .splash .social.module h3,
+#main .splash .social.module p,
+#main .splash .social.module li,
+#main .splash .social.module a,
+#main .splash .social.module a:visited {
+  color: #2a2a2a;
+  text-shadow: none;
+}
+
+/* ========== 15. SAYFA BAŞLIKLARI ========== */
+
+#main h2.heading a,
+#main h2.heading a:visited,
+#main h2.heading a.tag:visited {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px #d96200, 0 0 8px #ff8c1a;
+}
+
+#main h2.heading a:hover,
+#main h2.heading a:focus,
+#main h2.heading a:active {
+  color: #ffffff !important;
+  background: transparent !important;
+  text-shadow: 0 1px 3px #d96200, 0 0 14px #ff8c1a;
+}
+
+/* ========== 16. KUDOS ========== */
+
+p.kudos {
+  position: relative;
   max-width: 500px;
+  min-height: 90px;
   margin: 20px auto;
-  padding: 130px 20px 20px;
-  text-align: center;
+  padding: 30px 25px 30px 120px;
+  background-color: transparent;
+  background-image: url("https://64.media.tumblr.com/0de582c891f82449092c27c1cc18c6ba/bf4364f63004ce93-d5/s1280x1920/515b3ca2c0635b7f742495cf9f94420639914264.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
   line-height: 1.8;
   color: #3f5a2a;
 }
-#kudos_message.notice, #kudos_message.kudos_error {
+
+p.kudos:before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  margin-top: -45px;
+  width: 90px;
+  height: 90px;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_kudos.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#kudos_message.notice,
+#kudos_message.kudos_error {
   background-color: #eaf6df;
   background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_kudos.png");
   background-repeat: no-repeat;
@@ -234,557 +835,51 @@ p.kudos {
   font-weight: bold;
 }
 
-/* ---------- ALT KISIM ---------- */
-#footer {
-  background: #ffd3e8;
-  background-image: linear-gradient(to right, #d5efc3, #ffd3e8);
-  border-top: 2px solid #ffffff;
-}
-#footer a, #footer .heading, #footer button { color: #3f5a2a; background: transparent; }
-#footer a:hover { background: #fffafc; }
+/* ========== 17. FOOTER ========== */
 
-/* ---------- ORİJİNAL ÇERÇEVELER (resim) ---------- */
-#workskin {
-  border: 25px solid transparent;
-  border-image: url("https://64.media.tumblr.com/8ac3074f2da62f4400ccb90b0578a106/f216e3ec9416b1a9-7b/s2048x3072/451a9313a082c3a5fa501943e54c5ba2f072a10b.png") 15% round;
-  background: #fdfaec;
-  box-shadow: 0 0 10px rgba(237, 218, 188, 0.2);
-  border-radius: 8px;
-  padding: 0;
-  box-sizing: border-box;
-}
-ol.index:not(.listbox) > li.blurb {
-  border: 25px solid transparent;
-  border-image: url("https://64.media.tumblr.com/6b494c3fb66a136fc35618c239b3358d/d38a7bd6d2c7016a-d6/s1280x1920/94ed0c9e597bab847171769d5e478af0f8ef6010.png") 15% fill round;
-  background-color: #fdfaec;
-  border-radius: 8px;
-  box-shadow: none;
-  padding: 0;
-  overflow: hidden;
-}
-
-/* ---------- ORİJİNAL KUDOS KUTUSU + KEDİ ---------- */
-p.kudos {
-  background-color: transparent;
-  background-image: url("https://64.media.tumblr.com/0de582c891f82449092c27c1cc18c6ba/bf4364f63004ce93-d5/s1280x1920/515b3ca2c0635b7f742495cf9f94420639914264.jpg");
-  background-position: center;
-  background-size: 100% 100%;
-  border: none;
-  border-radius: 8px;
-  padding: 35px 20px;
-}
-p.kudos:before {
-  content: "";
-  display: block;
-  height: 100px;
-  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_kudos.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
-/* ---------- PEMBE KUDOS VE YORUM BUTONLARI ---------- */
-#new_kudo input, #feedback .actions a, #feedback .actions input,
-#new_comment input[type="submit"], .comment .actions a {
-  background: #ffd1d7;
-  border: none;
-  border-radius: 8px;
-  color: #57310D;
-}
-#new_kudo input:hover, #feedback .actions a:hover, #feedback .actions input:hover,
-#new_comment input[type="submit"]:hover, .comment .actions a:hover {
-  background: #ffbac3;
-  color: #57310D;
-}
-
-/* ---------- BÜYÜK LOGO ---------- */
-#header h1.heading a {
-  width: 480px;
-  max-width: 100%;
-  height: 132px;
-}
-
-/* ---------- KUDOS: KEDİ SOLDA ---------- */
-p.kudos {
-  position: relative;
-  min-height: 90px;
-  padding: 30px 25px 30px 120px;
-  text-align: left;
-}
-p.kudos:before {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  margin-top: -45px;
-  width: 90px;
-  height: 90px;
-}
-
-/* ---------- ETİKETLER HEP SOLA HİZALI ---------- */
-li.blurb ul.tags {
-  overflow: hidden;
-  text-align: left;
-}
-li.blurb ul.tags li.warnings,
-li.blurb ul.tags li.relationships,
-li.blurb ul.tags li.characters,
-li.blurb ul.tags li.freeforms {
-  float: left;
-  margin: 0;
-}
-li.blurb ul.tags li.warnings + li.relationships,
-li.blurb ul.tags li.warnings + li.characters,
-li.blurb ul.tags li.warnings + li.freeforms,
-li.blurb ul.tags li.relationships + li.characters,
-li.blurb ul.tags li.relationships + li.freeforms,
-li.blurb ul.tags li.characters + li.freeforms {
-  clear: left;
-}
-
-/* ---------- ANA SAYFA FAVORİLERİ: MUV STICKER ---------- */
-.splash .favorite li a:before {
-  content: "";
-  display: inline-block;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  margin-right: 6px;
-  vertical-align: middle;
-  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_sticker.png");
-  background-position: center;
-  background-size: contain;
-}
-
-/* ---------- HEADER GRADIENT ---------- */
-#header {
-  background-color: #ffd3e8;
-  background-image: linear-gradient(to right, #d5efc3, #ffd3e8);
-}
-
-/* ---------- FAVORİLER TEK RENK ---------- */
-#main .splash .favorite li a,
-#main .splash .favorite li a:visited {
-  color: #3f5a2a;
-}
-#main .splash .favorite li a:hover {
-  color: #d94f91;
-}
-
-/* ---------- ADDITIONAL TAGS TURUNCU ---------- */
-li.freeforms a.tag, li.freeforms a.tag:link, li.freeforms a.tag:visited,
-dd.freeform a.tag, dd.freeform a.tag:link, dd.freeform a.tag:visited {
-  background-color: #ffd2a1;
-}
-
-/* ---------- ETİKET YAZI RENKLERİ ---------- */
-/* pembe */
-#main li.warnings a.tag, #main li.relationships a.tag,
-#main dd.warning a.tag, #main dd.relationship a.tag, #main dd.rating a.tag {
-  color: #a8266b;
-}
-/* yeşil */
-#main li.characters a.tag, #main dd.character a.tag, #main dd.category a.tag {
-  color: #3d6b1e;
-}
-/* turuncu */
-#main li.freeforms a.tag, #main dd.freeform a.tag {
-  color: #a84b00;
-}
-
-/* ---------- HEADER GÖRSELİ + YUMUŞAK GEÇİŞ ---------- */
-#header {
-  position: relative;
-  background-color: #ffe0ef;
-  background-image: url("https://pbs.twimg.com/media/HZv-dLDaMAAHY54.jpg");
-  background-repeat: no-repeat;
-  background-position: center 32%;
-  background-size: cover;
-}
-#header h1.heading {
-  display: block;
-  width: 100%;
-  min-height: 300px;
-  margin: 0;
-  padding: 10px;
-  box-sizing: border-box;
-  background-image: linear-gradient(to bottom, rgba(255, 224, 239, 0) 50%, rgba(255, 224, 239, 0.6) 78%, #ffe0ef 100%);
-}
-#header #greeting {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  background: rgba(255, 250, 252, 0.8);
-  border-radius: 10px;
-  padding: 2px 8px;
-}
-#header ul.primary {
-  clear: both;
-  margin: 0;
-  background-color: #d5efc3;
-  background-image: linear-gradient(to bottom, #ffe0ef, #d5efc3);
-  box-shadow: none;
-}
-
-/* ---------- KÜÇÜK LOGO, SOL ÜST KÖŞE ---------- */
-#header h1.heading { text-align: left; padding: 8px 10px; }
-#header h1.heading a {
-  width: 140px;
-  height: 38px;
-  background-color: rgba(255, 250, 252, 0.8);
-  border-radius: 10px;
-  vertical-align: top;
-}
-
-/* ---------- ETİKET HOVER: YUMUŞAK RENK GEÇİŞİ ---------- */
-#main a.tag {
-  transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
-}
-#main li.warnings a.tag:hover, #main li.relationships a.tag:hover,
-#main dd.warning a.tag:hover, #main dd.relationship a.tag:hover, #main dd.rating a.tag:hover {
-  background-color: #ff6fb5;
-  color: #ffffff;
-  box-shadow: 0 0 10px #ff9bcf;
-  transform: translateY(-2px);
-}
-#main li.characters a.tag:hover, #main dd.character a.tag:hover, #main dd.category a.tag:hover {
-  background-color: #7fb954;
-  color: #ffffff;
-  box-shadow: 0 0 10px #b9e39a;
-  transform: translateY(-2px);
-}
-#main li.freeforms a.tag:hover, #main dd.freeform a.tag:hover {
-  background-color: #ff9a3d;
-  color: #ffffff;
-  box-shadow: 0 0 10px #ffc58a;
-  transform: translateY(-2px);
-}
-/* basılı tutunca */
-#main a.tag:active { transform: translateY(1px); box-shadow: none; }
-
-/* ---------- LOGO FANDOMS'UN SOLUNDA ---------- */
-#header { padding-bottom: 0; }
-#header h1.heading { position: static; }
-#header h1.heading a {
-  position: absolute;
-  left: 8px;
-  bottom: 2px;
-  width: 130px;
-  height: 36px;
-  z-index: 10;
-}
-#header ul.primary {
-  min-height: 40px;
-  padding-left: 145px;
-}
-
-/* ---------- ANA SAYFA BAŞLIKLARI BEYAZ ---------- */
-#main .splash .favorite h3.heading,
-#main .splash .news h3.heading,
-#main .splash .news h3.heading a,
-#main .splash .news h3.heading span {
-  color: #ffffff;
-  text-shadow: 0 1px 3px #a8266b, 0 0 8px #d94f91;
-  background: transparent;
-  box-shadow: none;
-}
-
-/* ---------- MENÜYÜ LOGONUN SAĞINA İT ---------- */
-#header ul.primary { padding-left: 0 !important; }
-#header ul.primary > li:first-child { margin-left: 150px !important; }
-
-/* ---------- BAŞLIKLARDA TURUNCU IŞIK ---------- */
-#main .splash .favorite h3.heading,
-#main .splash .news h3.heading,
-#main .splash .news h3.heading a,
-#main .splash .news h3.heading span {
-  text-shadow: 0 1px 3px #d96200, 0 0 8px #ff8c1a;
-}
-
-/* ---------- LOGO: KUTUSUZ, FANDOMS YAZISIYLA AYNI ÖLÇEKTE ---------- */
-#header h1.heading a {
-  background-color: transparent !important;
-  width: 200px;
-  height: 55px;
-  left: 6px;
-  bottom: 0;
-}
-#header ul.primary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  min-height: 55px;
-}
-#header ul.primary > li:first-child { margin-left: 212px !important; }
-
-/* ---------- FAVORİLER: HER DURUMDA AYNI RENK ---------- */
-#main .splash .favorite li:nth-of-type(odd) a,
-#main .splash .favorite li:nth-of-type(even) a,
-#main .splash .favorite li a:visited {
-  background-color: #fffafc !important;
-  color: #3f5a2a !important;
-}
-#main .splash .favorite li:nth-of-type(odd) a:hover,
-#main .splash .favorite li:nth-of-type(even) a:hover,
-#main .splash .favorite li:nth-of-type(odd) a:focus,
-#main .splash .favorite li:nth-of-type(even) a:focus,
-#main .splash .favorite li:nth-of-type(odd) a:active,
-#main .splash .favorite li:nth-of-type(even) a:active {
-  background-color: #ffd3e8 !important;
-  color: #a8266b !important;
-}
-
-/* ---------- TAG SAYFASI BAŞLIĞI (Works in ...) ---------- */
-#main h2.heading a, #main h2.heading a.tag:visited { color: #3d6b1e !important; }
-#main h2.heading a:hover, #main h2.heading a:focus, #main h2.heading a:active {
-  color: #d96200 !important;
-  background: transparent !important;
-}
-
-/* ---------- FANDOM KUTUCUĞU: YEŞİL-PEMBE-TURUNCU ---------- */
-#main h5.fandoms a.tag, #main dd.fandom a.tag {
-  background-color: #ffd3e8 !important;
-  background-image: linear-gradient(90deg, #cdeeb6, #ffc4e1, #ffd2a1, #cdeeb6) !important;
-  background-size: 300% 100%;
-  background-position: 0 0;
-  color: #5a3a2a !important;
-  border: 1px solid #ffffff !important;
-  border-radius: 10px;
-  padding: 2px 12px !important;
-  font-weight: bold;
-  transition: background-position 0.6s ease, box-shadow 0.35s ease, transform 0.2s ease;
-}
-#main h5.fandoms a.tag:hover, #main dd.fandom a.tag:hover {
-  background-position: 66% 0;
-  box-shadow: 0 0 10px #ffb063;
-  transform: translateY(-2px);
-}
-
-/* ---------- HEADER: BEYAZ FADE ---------- */
-#header {
-  background-color: #ffffff;
-}
-#header h1.heading {
-  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.7) 75%, #ffffff 100%);
-}
-#header ul.primary {
-  background-color: #ffffff;
-  background-image: none;
-  border-bottom: 3px solid #ffd3e8;
-}
-
-/* ---------- SEARCH SAĞDA ---------- */
-#header ul.primary > li.search {
-  margin-left: auto !important;
-  margin-right: 8px !important;
-}
-
-/* ---------- HAFİF BEYAZ FADE ---------- */
-#header h1.heading {
-  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.2) 85%, rgba(255, 255, 255, 0.55) 100%);
-}
-#header ul.primary {
-  background-color: rgba(255, 255, 255, 0.55);
-  border-bottom: none;
-}
-
-/* ---------- L/M BAŞLIĞI BEYAZ ---------- */
-#main h2.heading a, #main h2.heading a:visited,
-#main h2.heading a.tag:visited {
-  color: #ffffff !important;
-  text-shadow: 0 1px 3px #d96200, 0 0 8px #ff8c1a;
-}
-#main h2.heading a:hover, #main h2.heading a:focus, #main h2.heading a:active {
-  color: #ffffff !important;
-  text-shadow: 0 1px 3px #d96200, 0 0 14px #ff8c1a;
-}
-
-/* ---------- ETİKETLER: AYRIŞAN TONLAR + KENARLIK ---------- */
-/* warnings: koyu pembe dolu */
-#main li.warnings a.tag, #main dd.warning a.tag, #main dd.rating a.tag {
-  background-color: #e0559b;
-  border: 1px solid #a8266b;
-  color: #ffffff;
-}
-/* relationships: açık pembe */
-#main li.relationships a.tag, #main dd.relationship a.tag {
-  background-color: #ffc4e1;
-  border: 1px solid #e0559b;
-  color: #8f1c59;
-}
-/* characters: yeşil */
-#main li.characters a.tag, #main dd.character a.tag, #main dd.category a.tag {
-  background-color: #c6e8a8;
-  border: 1px solid #6fa844;
-  color: #2f5715;
-}
-/* additional tags: krem-turuncu */
-#main li.freeforms a.tag, #main dd.freeform a.tag {
-  background-color: #fff1e0;
-  border: 1px dashed #f08a2c;
-  color: #a84b00;
-}
-
-/* ---------- YORUMLAR HEP AYNI RENK ---------- */
-#main li.comment,
-#main .thread li.comment.even,
-#main .thread li.comment.odd {
-  background-color: #fffafc !important;
-}
-#main li.comment h4.byline,
-#main .thread .even h4.byline {
-  background-color: #eaf6df !important;
-}
-
-/* ---------- DASHBOARD KIRMIZI ÇİZGİLERİ KALDIR ---------- */
-#dashboard,
-#dashboard.own,
-#dashboard ul,
-#dashboard.own ul {
-  border-top: none !important;
-  border-bottom: none !important;
-}
-
-/* ---------- FOLLOW US KUTUSU ---------- */
-#main .splash .social.module {
-  background-color: rgba(255, 255, 255, 0.65);
-  border-radius: 16px;
-  padding: 12px 16px;
-}
-
-/* ---------- ALT KISIM: YEŞİLDEN HAFİF BEYAZA + STICKERLAR ---------- */
 #footer {
   position: relative;
+  padding-bottom: 145px;
   background-color: transparent;
   background-image: linear-gradient(to bottom, #c6e8a8, rgba(255, 255, 255, 0.55));
   border-top: none;
   box-shadow: none;
-  padding-bottom: 120px;
 }
-#footer:before, #footer:after {
+
+#footer a,
+#footer .heading,
+#footer button {
+  color: #3f5a2a;
+  background: transparent;
+}
+
+#footer a:hover {
+  background: #fffafc;
+}
+
+#footer:before,
+#footer:after {
   content: "";
   position: absolute;
   bottom: 8px;
-  width: 100px;
-  height: 100px;
+  width: 130px;
+  height: 130px;
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: contain;
 }
+
 #footer:before {
   left: 10px;
+  height: 115px;
   background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_2.png");
+  background-position: center;
+  background-size: 280% auto;
   transform: rotate(12deg);
 }
+
 #footer:after {
   right: 10px;
   background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_front.png");
   transform: rotate(-12deg);
-}
-/* ---------- ÜST MENÜ KUTUCUKLARI ---------- */
-#header ul.primary > li.dropdown > a {
-  background-color: #ffffff !important;
-  border: 1px solid #ffc4e1 !important;
-  border-radius: 8px;
-  margin: 2px 0;
-  color: #3f5a2a !important;
-}
-#header ul.primary > li.dropdown > a:hover,
-#header ul.primary > li.dropdown.open > a {
-  background-color: #ffffff !important;
-  border-color: #e0559b !important;
-  color: #d94f91 !important;
-}
-/* Fandoms yazısının yanında muv_1 */
-#header ul.primary > li:first-child > a:before {
-  content: "";
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  margin-right: 5px;
-  vertical-align: middle;
-  background: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_1.png") no-repeat center;
-  background-size: contain;
-}
-
-/* ---------- YARI SAYDAM KUTULAR ---------- */
-#header ul.primary > li.dropdown > a,
-#header ul.primary > li.dropdown > a:hover,
-#header ul.primary > li.dropdown.open > a {
-  background-color: rgba(255, 255, 255, 0.55) !important;
-}
-
-/* ---------- MUV_1: DÖRT MENÜDE, BÜYÜK ---------- */
-#header ul.primary > li.dropdown > a:before {
-  content: "";
-  display: inline-block;
-  width: 40px;
-  height: 40px;
-  margin-right: 5px;
-  vertical-align: middle;
-  background: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_1.png") no-repeat center;
-  background-size: contain;
-}
-
-/* ---------- SOL ALT STICKER BÜYÜK ---------- */
-#footer:before {
-  width: 130px;
-  height: 130px;
-}
-#footer:after {
-  width: 130px;
-  height: 130px;
-}
-#footer { padding-bottom: 145px; }
-
-/* ---------- MENÜ: DİKEY ORTALI, ARALIKLI ---------- */
-#header ul.primary { align-items: center; min-height: 60px; }
-#header ul.primary > li { display: flex; align-items: center; margin-top: 0; margin-bottom: 0; }
-#header ul.primary > li.dropdown { margin-right: 14px !important; }
-#header ul.primary > li.dropdown > a {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 12px !important;
-  margin: 0;
-}
-
-/* ---------- MUV STICKER BOŞLUKLARINI TELAFİ ET ---------- */
-#header ul.primary > li.dropdown > a:before,
-#header ul.primary > li:first-child > a:before {
-  width: 34px;
-  height: 30px;
-  margin-right: 7px;
-  background-size: 280% auto;
-}
-#footer:before { background-position: center; background-size: 280% auto; height: 115px; }
-
-/* ---------- FOLLOW US: DEFAULT YAZI RENGİ ---------- */
-#main .splash .social.module h3,
-#main .splash .social.module p,
-#main .splash .social.module li,
-#main .splash .social.module a,
-#main .splash .social.module a:visited {
-  color: #2a2a2a;
-  text-shadow: none;
-}
-
-/* ---------- MUV_1 YAZIYLA AYNI BOYDA ---------- */
-#header ul.primary > li.dropdown > a:before,
-#header ul.primary > li:first-child > a:before {
-  width: 24px;
-  height: 21px;
-  margin-right: 5px;
-}
-
-/* ---------- AÇILIR MENÜ BUTONUN ALTINDA ---------- */
-#header ul.primary > li.dropdown { position: relative; }
-#header ul.primary > li.dropdown > ul.menu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: auto;
-  margin: 0;
-  text-align: left;
-  z-index: 55;
 }
