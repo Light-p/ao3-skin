@@ -1,6 +1,4 @@
 /* GREEN-PINK AO3 SITE SKIN
-   Kullanmadan önce 4 linki kendi yüklediğin görsellerle değiştir:
-   WALLPAPER-LINKI.png  LOGO-LINKI.png  KUDOS-LINKI.png  MILKLOVE-LINKI.png
 
    Renkler:
    yazı #3f5a2a | pembe #ff8fc4 | açık pembe #ffe0ef
@@ -332,4 +330,62 @@ p.kudos:before {
 #new_comment input[type="submit"]:hover, .comment .actions a:hover {
   background: #ffbac3;
   color: #57310D;
+}
+
+/* ---------- BÜYÜK LOGO ---------- */
+#header h1.heading a {
+  width: 480px;
+  max-width: 100%;
+  height: 132px;
+}
+
+/* ---------- KUDOS: KEDİ SOLDA ---------- */
+p.kudos {
+  position: relative;
+  min-height: 90px;
+  padding: 30px 25px 30px 120px;
+  text-align: left;
+}
+p.kudos:before {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  margin-top: -45px;
+  width: 90px;
+  height: 90px;
+}
+
+/* ---------- ETİKETLER HEP SOLA HİZALI ---------- */
+li.blurb ul.tags {
+  overflow: hidden;
+  text-align: left;
+}
+li.blurb ul.tags li.warnings,
+li.blurb ul.tags li.relationships,
+li.blurb ul.tags li.characters,
+li.blurb ul.tags li.freeforms {
+  float: left;
+  margin: 0;
+}
+li.blurb ul.tags li.warnings + li.relationships,
+li.blurb ul.tags li.warnings + li.characters,
+li.blurb ul.tags li.warnings + li.freeforms,
+li.blurb ul.tags li.relationships + li.characters,
+li.blurb ul.tags li.relationships + li.freeforms,
+li.blurb ul.tags li.characters + li.freeforms {
+  clear: left;
+}
+
+/* ---------- ANA SAYFA FAVORİLERİ: MUV STICKER ---------- */
+.splash .favorite li a:before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_sticker.png");
+  background-position: center;
+  background-size: contain;
 }
