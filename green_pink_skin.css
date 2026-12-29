@@ -1,0 +1,335 @@
+/* GREEN-PINK AO3 SITE SKIN
+   Kullanmadan önce 4 linki kendi yüklediğin görsellerle değiştir:
+   WALLPAPER-LINKI.png  LOGO-LINKI.png  KUDOS-LINKI.png  MILKLOVE-LINKI.png
+
+   Renkler:
+   yazı #3f5a2a | pembe #ff8fc4 | açık pembe #ffe0ef
+   yeşil #b9e39a | açık yeşil #eaf6df | zemin #fffafc */
+
+/* ---------- ARKA PLAN ---------- */
+body { background: transparent; }
+#outer { background: transparent; position: relative; z-index: 1; }
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-color: #fdf3f8;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/Wallpaper.png");
+  background-position: center;
+  background-size: cover;
+  z-index: -1;
+}
+
+/* ---------- ÜST KISIM (AO3 default düzeni) ---------- */
+#header .heading .logo,
+#header h1.heading span,
+#header h1.heading sup { display: none; }
+
+#header h1.heading a {
+  display: inline-block;
+  width: 260px;
+  height: 72px;
+  font-size: 0;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/ao3_logo.png");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+}
+
+#header ul.primary {
+  background: #ffd3e8;
+  background-image: linear-gradient(to right, #d5efc3, #ffd3e8);
+  box-shadow: 0 2px 4px rgba(255, 143, 196, 0.35);
+}
+#header .primary a { color: #3f5a2a; }
+#header .primary .dropdown:hover a,
+#header .primary .open a,
+#header .primary a:hover { background: #fffafc; color: #d94f91; }
+#header .menu { background: #fffafc; box-shadow: 0 3px 8px rgba(255, 143, 196, 0.35); }
+#header .menu li a { color: #3f5a2a; }
+#header .menu li a:hover,
+#header .menu li a:focus { background: #ffe0ef; }
+#greeting a { color: #3f5a2a; }
+
+/* ---------- YAZI VE LİNKLER ---------- */
+#main a, .heading, label, dt, .required, .footnote { color: #3f5a2a; }
+#main a:visited { color: #b0447a; }
+#main a:hover { color: #ff5fa8; }
+
+/* ---------- SCROLLBAR (senin scroll görselin) ---------- */
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track {
+  background: #ff8fd4;
+  background-image: linear-gradient(to bottom, #ff6fcb, #ff9bd9, #f1c9da);
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4e1c1;
+  border: 3px solid #ffffff;
+  border-radius: 20px;
+  min-height: 60px;
+}
+::-webkit-scrollbar-thumb:hover { background: #c3dba4; }
+
+/* ---------- KARTLAR (eser, seri, bookmark, yorum) ---------- */
+li.work.blurb, li.series.blurb, li.bookmark.blurb, li.mystery.blurb,
+li.collection.blurb, .news.index li.post, li.comment {
+  background: #fffafc;
+  border: 2px solid #b9e39a;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(255, 143, 196, 0.25);
+  padding: 15px;
+  margin-bottom: 20px;
+}
+.comment h4.byline { background: #eaf6df; border-radius: 8px; }
+.comment div.icon { border-radius: 8px; }
+.bookmark .user { background: #ffe0ef; border-radius: 8px; padding: 5px; }
+
+/* ---------- ESER SAYFASI ---------- */
+#workskin {
+  background: #fffafc;
+  border: 3px solid #ffb6da;
+  border-radius: 18px;
+  box-shadow: 0 0 0 4px #d5efc3;
+  max-width: 1000px;
+  margin: 2em auto;
+  padding: 1em;
+}
+#workskin > .userstuff { max-width: 900px; margin: auto; }
+#workskin h2.title, #workskin h3.byline { text-align: center; }
+
+/* ---------- KUTULAR ---------- */
+dl.meta, form dl, fieldset, .listbox, fieldset.listbox,
+#dashboard, .bio.module, table, th, td, .notice, .caution,
+.comment_notice, .kudos_notice, .flash, ul.notes,
+.splash .favorite li a {
+  background: #fffafc;
+  border-color: #ffd3e8;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(255, 143, 196, 0.2);
+  color: #3f5a2a;
+}
+.listbox > .heading, .listbox .index { background: transparent; }
+.listbox > .heading { color: #3f5a2a; font-variant: small-caps; }
+#dashboard a:hover { background: #ffe0ef; }
+#dashboard .current { background: #b9e39a; color: #2e4420; border-radius: 8px; }
+
+/* ---------- BUTON VE FORMLAR ---------- */
+.actions a, .actions a:link, .actions button, .actions input,
+.actions label, .action, input[type="submit"], button {
+  background: #eaf6df;
+  border: 1px solid #b9e39a;
+  border-radius: 8px;
+  box-shadow: none;
+  color: #3f5a2a;
+}
+.actions a:hover, .actions button:hover, .actions input:hover,
+.actions label:hover, .action:hover, button:hover {
+  background: #ffd3e8;
+  border-color: #ff8fc4;
+  color: #3f5a2a;
+}
+input[type="text"], input[type="password"], input[type="search"],
+textarea, select {
+  background: #ffffff;
+  border: 1px solid #ffb6da;
+  border-radius: 8px;
+  color: #3f5a2a;
+}
+input:focus, textarea:focus, select:focus { background: #fffafc; border-color: #8cc665; }
+
+.pagination a, .pagination a:link, .pagination a:visited {
+  background: #fffafc; border: 1px solid #b9e39a; border-radius: 6px;
+}
+.pagination .current { background: #ffb6da; color: #2e4420; border-radius: 6px; }
+
+/* ---------- ETİKETLER ---------- */
+a.tag, a.tag:link, a.tag:visited, li.added.tag {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 2px 10px;
+  margin: 1px 2px;
+  line-height: 1.4;
+}
+li.warnings a.tag, dd.warning a.tag, dd.rating a.tag { background: #ffb6da; }
+li.relationships a.tag, dd.relationship a.tag { background: #ffd3e8; }
+li.characters a.tag, dd.character a.tag { background: #d5efc3; }
+li.freeforms a.tag, dd.freeform a.tag, dd.category a.tag { background: #eaf6df; }
+h2 a.tag, h5.fandoms a.tag { background: transparent; }
+.commas li:after { content: ""; }
+
+li.blurb ul.tags li.warnings:before,
+li.blurb ul.tags li.relationships:first-of-type:before {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+/* ---------- KARE İKONLAR ---------- */
+.rating-general-audience, .category-gen, .complete-yes { background-color: #b9e39a; }
+.rating-teen, .category-femslash, .category-multi, .category-slash { background-color: #ffd3e8; }
+.rating-mature, .rating-explicit, .warning-yes,
+.warning-choosenotto, .complete-no, .category-het { background-color: #ff8fc4; }
+.rating-notrated, .category-none, .category-other, .warning-no { background-color: #f3f6ee; }
+
+.required-tags .rating, .required-tags .category,
+.required-tags .warnings, .required-tags .iswip { background-image: none; border-radius: 5px; }
+.required-tags span .text { font-size: 0; }
+.required-tags span:before {
+  display: block;
+  text-align: center;
+  line-height: 25px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #2e4420;
+}
+.required-tags .rating-general-audience:before { content: "G"; }
+.required-tags .rating-teen:before { content: "T"; }
+.required-tags .rating-mature:before { content: "M"; }
+.required-tags .rating-explicit:before { content: "E"; }
+.required-tags .rating-notrated:before { content: "NR"; }
+.required-tags .category-femslash:before { content: "⚢"; }
+.required-tags .category-slash:before { content: "⚣"; }
+.required-tags .category-het:before { content: "⚥"; }
+.required-tags .category-gen:before { content: "◎"; }
+.required-tags .category-multi:before { content: "∞"; }
+.required-tags .category-other:before { content: "❖"; }
+.required-tags .warning-choosenotto:before { content: "!?"; }
+.required-tags .warning-yes:before { content: "!"; }
+.required-tags .complete-yes:before { content: "✓"; }
+.required-tags .complete-no:before { content: "✎"; }
+
+/* ---------- MILKLOVE LOGOSU (emoji yerine) ---------- */
+ul.tags li.warnings:first-child:before,
+li.warnings + li.relationships:before,
+li.relationships + li.characters:before,
+li.characters + li.freeforms:before,
+li.warnings + li.characters:before,
+li.warnings + li.freeforms:before,
+li.relationships + li.freeforms:before,
+.splash .favorite li a:before {
+  display: inline-block;
+  padding-left: 20px;
+  margin-right: 4px;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/milklove_logo.png");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 16px 14px;
+  font-weight: bold;
+  font-variant: small-caps;
+  color: #3f5a2a;
+}
+ul.tags li.warnings:first-child:before { content: "Archive Warnings: "; }
+li.warnings + li.relationships:before { content: "Relationships: "; }
+li.relationships + li.characters:before,
+li.warnings + li.characters:before { content: "Characters: "; }
+li.characters + li.freeforms:before,
+li.warnings + li.freeforms:before,
+li.relationships + li.freeforms:before { content: "Additional Tags: "; }
+.splash .favorite li a:before { content: ""; }
+
+/* bölüm ayırıcı çizgi */
+.userstuff hr {
+  border: none;
+  height: 24px;
+  background-color: transparent;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/milklove_logo.png");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 34px 22px;
+  width: 204px;
+  margin: 1.5em auto;
+}
+
+/* ---------- KUDOS ---------- */
+p.kudos {
+  background-color: #fffafc;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_kudos.png");
+  background-repeat: no-repeat;
+  background-position: center 10px;
+  background-size: 110px;
+  border: 2px solid #ffb6da;
+  border-radius: 16px;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 130px 20px 20px;
+  text-align: center;
+  line-height: 1.8;
+  color: #3f5a2a;
+}
+#kudos_message.notice, #kudos_message.kudos_error {
+  background-color: #eaf6df;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_kudos.png");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 60px;
+  border: 2px solid #ffb6da;
+  border-radius: 12px;
+  min-height: 45px;
+  padding: 15px 15px 15px 80px;
+  font-weight: bold;
+}
+
+/* ---------- ALT KISIM ---------- */
+#footer {
+  background: #ffd3e8;
+  background-image: linear-gradient(to right, #d5efc3, #ffd3e8);
+  border-top: 2px solid #ffffff;
+}
+#footer a, #footer .heading, #footer button { color: #3f5a2a; background: transparent; }
+#footer a:hover { background: #fffafc; }
+
+/* ---------- ORİJİNAL ÇERÇEVELER (resim) ---------- */
+#workskin {
+  border: 25px solid transparent;
+  border-image: url("https://64.media.tumblr.com/8ac3074f2da62f4400ccb90b0578a106/f216e3ec9416b1a9-7b/s2048x3072/451a9313a082c3a5fa501943e54c5ba2f072a10b.png") 15% round;
+  background: #fdfaec;
+  box-shadow: 0 0 10px rgba(237, 218, 188, 0.2);
+  border-radius: 8px;
+  padding: 0;
+  box-sizing: border-box;
+}
+ol.index:not(.listbox) > li.blurb {
+  border: 25px solid transparent;
+  border-image: url("https://64.media.tumblr.com/6b494c3fb66a136fc35618c239b3358d/d38a7bd6d2c7016a-d6/s1280x1920/94ed0c9e597bab847171769d5e478af0f8ef6010.png") 15% fill round;
+  background-color: #fdfaec;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ---------- ORİJİNAL KUDOS KUTUSU + KEDİ ---------- */
+p.kudos {
+  background-color: transparent;
+  background-image: url("https://64.media.tumblr.com/0de582c891f82449092c27c1cc18c6ba/bf4364f63004ce93-d5/s1280x1920/515b3ca2c0635b7f742495cf9f94420639914264.jpg");
+  background-position: center;
+  background-size: 100% 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 35px 20px;
+}
+p.kudos:before {
+  content: "";
+  display: block;
+  height: 100px;
+  background-image: url("https://raw.githubusercontent.com/Light-p/ao3-skin/main/muv_kudos.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* ---------- PEMBE KUDOS VE YORUM BUTONLARI ---------- */
+#new_kudo input, #feedback .actions a, #feedback .actions input,
+#new_comment input[type="submit"], .comment .actions a {
+  background: #ffd1d7;
+  border: none;
+  border-radius: 8px;
+  color: #57310D;
+}
+#new_kudo input:hover, #feedback .actions a:hover, #feedback .actions input:hover,
+#new_comment input[type="submit"]:hover, .comment .actions a:hover {
+  background: #ffbac3;
+  color: #57310D;
+}
